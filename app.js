@@ -189,12 +189,41 @@ function actionRow(label = 'Submit my thinking', back = '') {
   return `<div class="actions">${back ? `<button class="button ghost" type="button" data-go="${back}">Back</button>` : ''}<button class="button primary" type="submit">${escapeHtml(label)} <span aria-hidden="true">→</span></button></div>`;
 }
 
+function openingGraphic() {
+  return `<figure class="opening-observation" aria-label="A torch shines past a toy dinosaur and casts its shadow onto a circular white screen">
+    <div class="observation-grid" aria-hidden="true"></div>
+    <header class="observation-header">
+      <span><i></i> Live observation · 00</span>
+      <b>Shadow detected</b>
+    </header>
+    <div class="opening-beam" aria-hidden="true"></div>
+    <div class="opening-ray ray-upper" aria-hidden="true"></div>
+    <div class="opening-ray ray-lower" aria-hidden="true"></div>
+    <div class="opening-torch" aria-hidden="true"><i></i><span></span></div>
+    <div class="opening-specimen">
+      ${toyMarkup('dino')}
+      <span>Object / 01</span>
+      <i aria-hidden="true"></i>
+    </div>
+    <div class="opening-target" aria-hidden="true">
+      <div class="target-grid"></div>
+      <div class="target-ring"></div>
+      ${toyMarkup('dino', true)}
+      <div class="target-sweep"></div>
+      <span>Projection surface</span>
+    </div>
+    <div class="opening-rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="opening-reading reading-light"><span>Light source</span><b>ON</b></div>
+    <div class="opening-reading reading-object"><span>Object</span><b>Present</b></div>
+    <figcaption><span>Evidence captured</span><b>Why is the area behind the object darker?</b><i>?</i></figcaption>
+  </figure>`;
+}
+
 function welcome() {
   const canResume = state.learner_name && state.resume_route;
   return `<main id="main" class="opening">
     <div class="opening-visual">
-      ${lightLab({ caption: 'Live experiment 00 · A shadow has appeared' })}
-      <div class="opening-scan" aria-hidden="true"></div>
+      ${openingGraphic()}
     </div>
     <section class="opening-copy">
       <p class="instrument-label"><span class="live-dot"></span> Standard 4 science · Light laboratory</p>
